@@ -2,13 +2,13 @@ from pydantic import BaseModel
 
 class TaskBase(BaseModel):
     title: str
-    description: str
-    status: str
-    employee_id: int
+    # description: str
+    # status: str
+    # employee_id: int
 
 class TaskCreate(BaseModel):
     title: str
-    description: str | None = None
+    # description: str | None = None 
 
 
 class TaskUpdate(BaseModel):
