@@ -32,8 +32,7 @@ export default function EmployeeList() {
       <ul>
         {employees.map((e) => (
           <li key={e.id} style={{ marginBottom: "10px" }}>
-            <strong>{e.name}</strong> – {e.email}
-
+            <strong>{e.first_name} {e.last_name}</strong> – {e.email} – {e.department}
             <button
               style={{ marginLeft: "10px" }}
               onClick={() => setEditingEmployee(e)}
