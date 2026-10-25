@@ -26,7 +26,7 @@ export default function TaskList() {
       <ul>
         {tasks.map((t) => (
           <li key={t.id} style={{ marginBottom: "10px" }}>
-            <strong>{t.title}</strong> – {t.status}
+            {t.title} – {t.completed ? "✅ Abgeschlossen" : "⏳ Offen"}
 
             <button
               style={{ marginLeft: "10px" }}
@@ -47,7 +47,7 @@ export default function TaskList() {
 
             <button
               style={{ marginLeft: "10px", color: "green" }}
-              disabled={t.status === "completed"}
+              disabled={t.completed}
               onClick={async () => {
                 await completeTask(t.id);
                 loadTasks();

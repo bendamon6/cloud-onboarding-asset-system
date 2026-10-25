@@ -13,6 +13,8 @@ export default function Dashboard() {
   useEffect(() => {
     async function load() {
       const result = await getDashboard();
+      
+      console.log(result);
       setData(result);
     }
     load();
@@ -28,44 +30,97 @@ export default function Dashboard() {
 
   const COLORS = ["#4caf50", "#f44336"];
 
-  const tasksPerEmployeeData = data.latest_tasks.map((t) => ({
-    name: t.title,
-    value: t.completed ? 1 : 0
-  }));
+  const tasksPerEmployeeData = [];
 
   return (
     <Box sx={{ padding: "20px" }}>
       <Typography variant="h4" gutterBottom>
-        Onboarding Dashboard
+        📊 Onboarding Dashboard
       </Typography>
 
       {/* KPI Cards */}
       <Grid container spacing={3}>
         <Grid item xs={12} md={3}>
-          <Paper sx={{ padding: 2 }}>
+          <Paper
+  elevation={3}
+  sx={{
+    padding: 3,
+    borderRadius: 3,
+    borderLeft: "5px solid #3B82F6",
+    transition: "0.2s",
+  }}
+>
             <Typography variant="h6">Total Employees</Typography>
-            <Typography variant="h3">{data.total_employees}</Typography>
+            <Typography
+  variant="h3"
+  sx={{
+    fontWeight: "bold",
+    color: "#1E293B"
+  }}
+>{data.total_employees}</Typography>
           </Paper>
         </Grid>
 
         <Grid item xs={12} md={3}>
-          <Paper sx={{ padding: 2 }}>
+          <Paper
+  elevation={3}
+  sx={{
+    padding: 3,
+    borderRadius: 3,
+    borderLeft: "5px solid #3B82F6",
+    transition: "0.2s",
+  }}
+>
             <Typography variant="h6">Total Tasks</Typography>
-            <Typography variant="h3">{data.total_tasks}</Typography>
+            <Typography
+  variant="h3"
+  sx={{
+    fontWeight: "bold",
+    color: "#1E293B"
+  }}
+>{data.total_tasks}</Typography>
           </Paper>
         </Grid>
 
         <Grid item xs={12} md={3}>
-          <Paper sx={{ padding: 2 }}>
+          <Paper
+  elevation={3}
+  sx={{
+    padding: 3,
+    borderRadius: 3,
+    borderLeft: "5px solid #3B82F6",
+    transition: "0.2s",
+  }}
+>
             <Typography variant="h6">Completed</Typography>
-            <Typography variant="h3">{data.completed_tasks}</Typography>
+            <Typography
+  variant="h3"
+  sx={{
+    fontWeight: "bold",
+    color: "#1E293B"
+  }}
+>{data.completed_tasks}</Typography>
           </Paper>
         </Grid>
 
         <Grid item xs={12} md={3}>
-          <Paper sx={{ padding: 2 }}>
+          <Paper
+  elevation={3}
+  sx={{
+    padding: 3,
+    borderRadius: 3,
+    borderLeft: "5px solid #3B82F6",
+    transition: "0.2s",
+  }}
+>
             <Typography variant="h6">Pending</Typography>
-            <Typography variant="h3">{data.pending_tasks}</Typography>
+            <Typography
+  variant="h3"
+  sx={{
+    fontWeight: "bold",
+    color: "#1E293B"
+  }}
+>{data.pending_tasks}</Typography>
           </Paper>
         </Grid>
       </Grid>
@@ -75,7 +130,15 @@ export default function Dashboard() {
         
         {/* Pie Chart */}
         <Grid item xs={12} md={4}>
-          <Paper sx={{ padding: 2 }}>
+          <Paper
+  elevation={3}
+  sx={{
+    padding: 3,
+    borderRadius: 3,
+    borderLeft: "5px solid #3B82F6",
+    transition: "0.2s",
+  }}
+>
             <Typography variant="h6">Task Status</Typography>
             <ResponsiveContainer width="100%" height={250}>
               <PieChart>
@@ -98,7 +161,15 @@ export default function Dashboard() {
 
         {/* Bar Chart */}
         <Grid item xs={12} md={4}>
-          <Paper sx={{ padding: 2 }}>
+          <Paper
+  elevation={3}
+  sx={{
+    padding: 3,
+    borderRadius: 3,
+    borderLeft: "5px solid #3B82F6",
+    transition: "0.2s",
+  }}
+>
             <Typography variant="h6">Tasks per Employee</Typography>
             <ResponsiveContainer width="100%" height={250}>
               <BarChart data={tasksPerEmployeeData}>
@@ -114,10 +185,18 @@ export default function Dashboard() {
 
         {/* Line Chart */}
         <Grid item xs={12} md={4}>
-          <Paper sx={{ padding: 2 }}>
+          <Paper
+  elevation={3}
+  sx={{
+    padding: 3,
+    borderRadius: 3,
+    borderLeft: "5px solid #3B82F6",
+    transition: "0.2s",
+  }}
+>
             <Typography variant="h6">Latest Tasks Timeline</Typography>
             <ResponsiveContainer width="100%" height={250}>
-              <LineChart data={data.latest_tasks}>
+              <LineChart data={[]}>
                 <XAxis dataKey="title" />
                 <YAxis />
                 <Tooltip />

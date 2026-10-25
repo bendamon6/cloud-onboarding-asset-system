@@ -29,7 +29,7 @@ export default function EmployeeList() {
 
       <EmployeeCreateForm onCreated={loadEmployees} />
 
-      <ul>
+      <ul className="employee-list">
         {employees.map((e) => (
           <li key={e.id} style={{ marginBottom: "10px" }}>
             <strong>{e.first_name} {e.last_name}</strong> – {e.email} – {e.department}
@@ -41,7 +41,7 @@ export default function EmployeeList() {
             </button>
 
             <button
-              style={{ marginLeft: "10px", color: "red" }}
+              className="delete-btn"
               onClick={async () => {
                 await deleteEmployee(e.id);
                 loadEmployees();

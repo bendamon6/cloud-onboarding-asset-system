@@ -15,7 +15,7 @@ export function updateTask(id, data) {
 }
 
 export function deleteTask(id) {
-  return client.delete(`/tasks/${id}`);
+  return client.delete(`/tasks/${id}/`);
 }
 
 export function completeTask(id) {

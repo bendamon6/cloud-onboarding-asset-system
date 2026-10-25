@@ -15,7 +15,8 @@
     "@mui/material": "^9.5.0",
     "axios": "^1.20.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "recharts": "^3.10.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -31,6 +32,7 @@
   "allowScripts": {
     "@mui/material@9.5.0": true,
     "@emotion/react@11.14.0": true,
-    "@emotion/styled@11.14.1": true
+    "@emotion/styled@11.14.1": true,
+    "recharts@3.10.1": true
   }
 }
