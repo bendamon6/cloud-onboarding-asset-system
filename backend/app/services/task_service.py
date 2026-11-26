@@ -44,7 +44,7 @@ def complete_task(db: Session, task_id: int):
         return None
 
     # Konsistente Statusänderung
-    task.status = "completed"
+    task.completed = True
 
     db.commit()
     db.refresh(task)

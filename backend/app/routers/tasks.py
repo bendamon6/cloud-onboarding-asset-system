@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from app.schemas.task import TaskOut, TaskCreate
 from app.services.task_service import list_tasks, complete_task, create_task
+from app.services.task_service import delete_task as delete_task_service
 from app.db import get_db
 from app.models.task import Task   # ← WICHTIG
 
@@ -23,7 +24,7 @@ def update_task(task_id: int, task: TaskCreate, db: Session = Depends(get_db)):
 @router.delete("/{task_id}/")
 def delete_task(task_id: int, db: Session = Depends(get_db)):
     # optional: implement delete
-    pass
+    return delete_task_service(db, task_id)
 
 @router.put("/{task_id}/complete/", response_model=TaskOut)
 def complete(task_id: int, db: Session = Depends(get_db)):

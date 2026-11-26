@@ -18,6 +18,8 @@ class TaskUpdate(BaseModel):
 
 class TaskOut(TaskBase):
     id: int
+    title: str
+    completed: bool
 
     class Config:
         from_attributes = True
